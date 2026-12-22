@@ -3,7 +3,7 @@
 Day-ahead prediction of plant energy, scored on a held-out period, with
 deviation detection against what actually happened.
 
-Everything below was measured on the TEMP1 Niğde archive on the date this was
+Everything below was measured on the TEMP1 archive on the date this was
 written. **No figure here is a target, an estimate or a projection.**
 
 ---

@@ -188,7 +188,7 @@ Measured before this registration, on a 19-day held-out block:
 | Configuration | Score |
 |---|---|
 | No weather, Persistence selected | 69.3% |
-| Real day-ahead forecast, Ridge selected (Niğde centre) | 82.0% |
+| Real day-ahead forecast, Ridge selected (regional centre) | 82.0% |
 | Real day-ahead forecast, Ridge selected (Bor candidate) | 82.9% |
 
 These informed the design of the ratio model and are **not** acceptance
