@@ -137,7 +137,7 @@ def make_formats(wb) -> Dict:
         "num_even": data("right", WHITE, num=True), "num_odd": data("right", ROW_ALT, num=True),
         "int_even": data("right", WHITE), "int_odd": data("right", ROW_ALT),
         "txt_even": data("left", WHITE),  "txt_odd": data("left", ROW_ALT),
-        "na_even": data("center", WHITE), "na_odd": data("center", ROW_ALT),
+        "na_even": data("right", WHITE), "na_odd": data("right", ROW_ALT),
     }
 
 
@@ -317,7 +317,9 @@ def write_report_sheet(wb, fmt, sheet_name: str, header: dict,
     ws.write(r, 0,
              f"{len(rows):,} records  ·  Generated {time.strftime('%d/%m/%Y %H:%M:%S')}",
              fmt["foot"])
-    ws.autofilter(HDR, 0, r - 1, last_col)
+    # No autofilter. These workbooks are read as finished reports, and a
+    # dropdown arrow on every heading both clutters the header and invites
+    # a filter that silently hides records from whoever opens the file next.
 
     if wide_print_layout:
         _apply_wide_print_layout(ws, HDR, r, last_col, sheet_name)
@@ -420,7 +422,9 @@ def write_report_sheet_streaming(wb, fmt, sheet_name: str, header: dict,
         ws.write(r, 0,
                  f"{count:,} records  ·  Generated {time.strftime('%d/%m/%Y %H:%M:%S')}",
                  fmt["foot"])
-        ws.autofilter(HDR, 0, r - 1, last_col)
+        # No autofilter. These workbooks are read as finished reports, and a
+        # dropdown arrow on every heading both clutters the header and invites
+        # a filter that silently hides records from whoever opens the file next.
         if wide_print_layout:
             _apply_wide_print_layout(ws, HDR, r, last_col, sheet_name)
 
@@ -658,10 +662,9 @@ def write_sectioned_sheet(wb, fmt, sheet_name: str, header: dict,
         if len(body) > rows_per_page:
             overflow.append(f"{title} ({len(body)} rows)")
 
-        # Excel permits exactly ONE autofilter per worksheet — apply it to the first
-        # section's table so the columns stay filterable.
-        if hdr_row == first_hdr_row:
-            ws.autofilter(hdr_row, 0, hdr_row + len(body), last_col)
+        # No autofilter here either. Excel allows only one per worksheet, so on a
+        # multi-section sheet it filtered the first table and left every later one
+        # plain - an inconsistency on top of the hiding problem.
 
     if first_hdr_row is not None:
         ws.freeze_panes(first_hdr_row + 1, 0)

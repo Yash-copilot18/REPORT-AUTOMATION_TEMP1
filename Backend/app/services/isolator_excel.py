@@ -95,7 +95,7 @@ def _make_formats(wb):
                                  "bg_color": WHITE, "align": "left", "valign": "vcenter", **base}),
         "ts_even": data("left", WHITE),  "ts_odd": data("left", ROW_ALT),
         "num_even": data("right", WHITE, num=True), "num_odd": data("right", ROW_ALT, num=True),
-        "na_even": data("center", WHITE), "na_odd": data("center", ROW_ALT),
+        "na_even": data("right", WHITE), "na_odd": data("right", ROW_ALT),
     }
 
 
@@ -184,7 +184,8 @@ def _write_sheet(wb, fmt, sheet_name, tid, table, ts_cols, ts_values, values, da
                 ws.write_number(r, ci, float(v), fmt["num_even" if even else "num_odd"])
 
     ws.freeze_panes(HDR + 1, 0)          # freeze header row
-    ws.autofilter(HDR, 0, r, ncols - 1)  # Excel table filtering
+    # No autofilter, matching the Reports workbooks: a dropdown on every
+    # heading invites a filter that silently hides rows from the next reader.
 
 
 def build_workbook(
